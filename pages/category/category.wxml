@@ -1,0 +1,72 @@
+<!--pages/category/category.wxml-->
+<view class="category-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <t-search 
+      value="{{searchValue}}" 
+      placeholder="搜索商品分类" 
+      bind:change="onSearchChange"
+      bind:submit="onSearchSubmit"
+      shape="round"
+      background="#f5f5f5"
+    />
+  </view>
+
+  <view class="category-content">
+    <!-- 左侧分类列表 -->
+    <scroll-view class="category-sidebar" scroll-y="{{true}}">
+      <view 
+        class="category-item {{currentCategory === item.id ? 'active' : ''}}" 
+        wx:for="{{categoryList}}" 
+        wx:key="id"
+        bind:tap="selectCategory"
+        data-category="{{item}}"
+      >
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商品列表 -->
+    <scroll-view class="product-content" scroll-y="{{true}}" bindscrolltolower="loadMore">
+      <view class="product-section">
+        <view class="section-title">{{currentCategoryName}}</view>
+        <view class="product-grid">
+          <view 
+            class="product-item" 
+            wx:for="{{productList}}" 
+            wx:key="id"
+            bind:tap="goToProductDetail"
+            data-product="{{item}}"
+          >
+            <view class="product-image">
+              <image 
+                class="product-img" 
+                src="{{item.image}}" 
+                mode="aspectFill"
+              />
+              <view class="product-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+            </view>
+            <view class="product-info">
+              <text class="product-name">{{item.name}}</text>
+              <view class="product-price">
+                <text class="current-price">¥{{item.price}}</text>
+                <text class="original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+              </view>
+              <view class="product-sales">已售{{item.sales}}件</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 加载更多 -->
+      <view class="load-more" wx:if="{{hasMore}}">
+        <t-loading theme="circular" size="24rpx" />
+        <text class="load-text">加载中...</text>
+      </view>
+      <view class="no-more" wx:else>
+        <text>没有更多了</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+

@@ -1,0 +1,88 @@
+<!--pages/product-detail/product-detail.wxml-->
+<view class="product-detail-page">
+  <!-- 商品图片轮播 -->
+  <swiper class="product-swiper" indicator-dots="{{true}}" autoplay="{{false}}">
+    <swiper-item wx:for="{{product.images}}" wx:key="index">
+      <image class="product-image" src="{{item}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 商品信息 -->
+  <view class="product-info">
+    <view class="product-title">{{product.name}}</view>
+    <view class="product-price">
+      <text class="current-price">¥{{product.price}}</text>
+      <text class="original-price" wx:if="{{product.originalPrice}}">¥{{product.originalPrice}}</text>
+    </view>
+    <view class="product-sales">已售{{product.sales}}件</view>
+  </view>
+
+  <!-- 规格选择 -->
+  <view class="spec-section">
+    <view class="spec-item">
+      <text class="spec-label">颜色</text>
+      <view class="spec-options">
+        <view 
+          class="spec-option {{selectedSpecs.color === item ? 'active' : ''}}"
+          wx:for="{{product.colors}}" 
+          wx:key="index"
+          bind:tap="selectSpec"
+          data-type="color"
+          data-value="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+    <view class="spec-item">
+      <text class="spec-label">容量</text>
+      <view class="spec-options">
+        <view 
+          class="spec-option {{selectedSpecs.capacity === item ? 'active' : ''}}"
+          wx:for="{{product.capacities}}" 
+          wx:key="index"
+          bind:tap="selectSpec"
+          data-type="capacity"
+          data-value="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数量选择 -->
+  <view class="quantity-section">
+    <text class="quantity-label">数量</text>
+    <view class="quantity-controls">
+      <t-button 
+        theme="default" 
+        size="small" 
+        disabled="{{quantity <= 1}}"
+        bind:tap="decreaseQuantity"
+      >
+        -
+      </t-button>
+      <text class="quantity-value">{{quantity}}</text>
+      <t-button 
+        theme="default" 
+        size="small" 
+        disabled="{{quantity >= product.stock}}"
+        bind:tap="increaseQuantity"
+      >
+        +
+      </t-button>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <t-button theme="default" size="large" bind:tap="addToCart">
+      加入购物车
+    </t-button>
+    <t-button theme="primary" size="large" bind:tap="buyNow">
+      立即购买
+    </t-button>
+  </view>
+</view>
+

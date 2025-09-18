@@ -1,0 +1,30 @@
+<!--pages/address/address.wxml-->
+<view class="address-page">
+  <view class="address-list">
+    <view class="address-item" wx:for="{{addressList}}" wx:key="id">
+      <view class="address-info">
+        <view class="user-info">
+          <text class="user-name">{{item.name}}</text>
+          <text class="user-phone">{{item.phone}}</text>
+          <view class="default-tag" wx:if="{{item.isDefault}}">默认</view>
+        </view>
+        <text class="address-detail">{{item.detail}}</text>
+      </view>
+      <view class="address-actions">
+        <t-button theme="default" size="small" bind:tap="editAddress" data-id="{{item.id}}">
+          编辑
+        </t-button>
+        <t-button theme="danger" size="small" bind:tap="deleteAddress" data-id="{{item.id}}">
+          删除
+        </t-button>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-address">
+    <t-button theme="primary" size="large" block bind:tap="addAddress">
+      添加新地址
+    </t-button>
+  </view>
+</view>
+

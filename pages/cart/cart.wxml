@@ -1,0 +1,106 @@
+<!--pages/cart/cart.wxml-->
+<view class="cart-page">
+  <!-- 购物车为空 -->
+  <view class="empty-cart" wx:if="{{cartList.length === 0}}">
+    <t-icon name="shopping-cart" size="120rpx" color="#ccc" />
+    <text class="empty-text">购物车是空的</text>
+    <t-button theme="primary" shape="round" bind:tap="goToIndex">去逛逛</t-button>
+  </view>
+
+  <!-- 购物车列表 -->
+  <view class="cart-content" wx:else>
+    <!-- 全选 -->
+    <view class="select-all">
+      <t-checkbox 
+        value="{{selectAll}}" 
+        bind:change="handleSelectAll"
+        label="全选"
+      />
+      <text class="select-info">已选择{{selectedCount}}件商品</text>
+    </view>
+
+    <!-- 商品列表 -->
+    <view class="cart-list">
+      <view 
+        class="cart-item" 
+        wx:for="{{cartList}}" 
+        wx:key="id"
+      >
+        <t-checkbox 
+          value="{{item.selected}}" 
+          bind:change="handleItemSelect"
+          data-index="{{index}}"
+        />
+        
+        <view class="item-image">
+          <image 
+            class="item-img" 
+            src="{{item.image}}" 
+            mode="aspectFill"
+          />
+        </view>
+        
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-spec">{{item.spec}}</text>
+          <view class="item-price">
+            <text class="current-price">¥{{item.price}}</text>
+            <text class="original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+          </view>
+        </view>
+        
+        <view class="item-actions">
+          <view class="quantity-controls">
+            <t-button 
+              theme="default" 
+              size="small" 
+              disabled="{{item.quantity <= 1}}"
+              bind:tap="decreaseQuantity"
+              data-index="{{index}}"
+            >
+              -
+            </t-button>
+            <text class="quantity-value">{{item.quantity}}</text>
+            <t-button 
+              theme="default" 
+              size="small" 
+              disabled="{{item.quantity >= item.stock}}"
+              bind:tap="increaseQuantity"
+              data-index="{{index}}"
+            >
+              +
+            </t-button>
+          </view>
+          
+          <t-button 
+            theme="danger" 
+            size="small" 
+            bind:tap="removeItem"
+            data-index="{{index}}"
+          >
+            删除
+          </t-button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部结算栏 -->
+  <view class="bottom-bar" wx:if="{{cartList.length > 0}}">
+    <view class="total-info">
+      <text class="total-label">合计：</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+    
+    <t-button 
+      theme="danger" 
+      shape="round" 
+      disabled="{{selectedCount === 0}}"
+      bind:tap="goToCheckout"
+      size="large"
+    >
+      结算({{selectedCount}})
+    </t-button>
+  </view>
+</view>
+

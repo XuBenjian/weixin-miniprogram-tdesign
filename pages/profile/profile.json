@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "t-avatar": "../../miniprogram_npm/tdesign-miniprogram/avatar/avatar",
+    "t-icon": "../../miniprogram_npm/tdesign-miniprogram/icon/icon",
+    "t-badge": "../../miniprogram_npm/tdesign-miniprogram/badge/badge",
+    "t-button": "../../miniprogram_npm/tdesign-miniprogram/button/button"
+  }
+}

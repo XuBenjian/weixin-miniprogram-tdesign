@@ -1,0 +1,128 @@
+<!--pages/profile/profile.wxml-->
+<view class="profile-page">
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <view class="user-info" bind:tap="goToLogin">
+      <view class="avatar">
+        <t-avatar 
+          size="120rpx" 
+          image="{{userInfo.avatar}}"
+          icon="user"
+        />
+      </view>
+      <view class="user-details">
+        <text class="username">{{userInfo.nickname || '点击登录'}}</text>
+        <text class="user-desc" wx:if="{{userInfo.nickname}}">{{userInfo.desc || '这个人很懒，什么都没留下'}}</text>
+      </view>
+      <t-icon name="chevron-right" size="20rpx" color="#999" />
+    </view>
+    
+    <!-- 用户统计 -->
+    <view class="user-stats" wx:if="{{userInfo.nickname}}">
+      <view class="stat-item" bind:tap="goToOrder">
+        <text class="stat-number">{{userStats.orderCount}}</text>
+        <text class="stat-label">订单</text>
+      </view>
+      <view class="stat-item" bind:tap="goToCart">
+        <text class="stat-number">{{userStats.cartCount}}</text>
+        <text class="stat-label">购物车</text>
+      </view>
+      <view class="stat-item" bind:tap="goToFavorites">
+        <text class="stat-number">{{userStats.favoriteCount}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+      <view class="stat-item" bind:tap="goToCoupons">
+        <text class="stat-number">{{userStats.couponCount}}</text>
+        <text class="stat-label">优惠券</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单状态 -->
+  <view class="order-section" wx:if="{{userInfo.nickname}}">
+    <view class="section-header">
+      <text class="section-title">我的订单</text>
+      <text class="more-btn" bind:tap="goToOrder">全部订单 ></text>
+    </view>
+    <view class="order-status">
+      <view class="status-item" bind:tap="goToOrder" data-status="pending">
+        <t-icon name="time" size="40rpx" color="#ff6b6b" />
+        <text class="status-text">待付款</text>
+        <t-badge count="{{orderStatus.pending}}" max-count="99" wx:if="{{orderStatus.pending > 0}}" />
+      </view>
+      <view class="status-item" bind:tap="goToOrder" data-status="shipping">
+        <t-icon name="delivery" size="40rpx" color="#4ecdc4" />
+        <text class="status-text">待发货</text>
+        <t-badge count="{{orderStatus.shipping}}" max-count="99" wx:if="{{orderStatus.shipping > 0}}" />
+      </view>
+      <view class="status-item" bind:tap="goToOrder" data-status="delivered">
+        <t-icon name="check-circle" size="40rpx" color="#45b7d1" />
+        <text class="status-text">待收货</text>
+        <t-badge count="{{orderStatus.delivered}}" max-count="99" wx:if="{{orderStatus.delivered > 0}}" />
+      </view>
+      <view class="status-item" bind:tap="goToOrder" data-status="review">
+        <t-icon name="star" size="40rpx" color="#96ceb4" />
+        <text class="status-text">待评价</text>
+        <t-badge count="{{orderStatus.review}}" max-count="99" wx:if="{{orderStatus.review > 0}}" />
+      </view>
+      <view class="status-item" bind:tap="goToOrder" data-status="refund">
+        <t-icon name="refresh" size="40rpx" color="#feca57" />
+        <text class="status-text">退款/售后</text>
+        <t-badge count="{{orderStatus.refund}}" max-count="99" wx:if="{{orderStatus.refund > 0}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="menu-item" bind:tap="goToAddress">
+        <t-icon name="location" size="32rpx" color="#ff6b6b" />
+        <text class="menu-text">收货地址</text>
+        <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+      </view>
+      <view class="menu-item" bind:tap="goToCoupons">
+        <t-icon name="gift" size="32rpx" color="#4ecdc4" />
+        <text class="menu-text">优惠券</text>
+        <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+      </view>
+      <view class="menu-item" bind:tap="goToFavorites">
+        <t-icon name="heart" size="32rpx" color="#45b7d1" />
+        <text class="menu-text">我的收藏</text>
+        <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-item" bind:tap="goToSettings">
+        <t-icon name="setting" size="32rpx" color="#96ceb4" />
+        <text class="menu-text">设置</text>
+        <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+      </view>
+      <view class="menu-item" bind:tap="goToHelp">
+        <t-icon name="help-circle" size="32rpx" color="#feca57" />
+        <text class="menu-text">帮助中心</text>
+        <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+      </view>
+      <view class="menu-item" bind:tap="goToAbout">
+        <t-icon name="info-circle" size="32rpx" color="#ff9ff3" />
+        <text class="menu-text">关于我们</text>
+        <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{userInfo.nickname}}">
+    <t-button 
+      theme="danger" 
+      shape="round" 
+      bind:tap="handleLogout"
+      loading="{{logoutLoading}}"
+      block
+    >
+      退出登录
+    </t-button>
+  </view>
+</view>
+

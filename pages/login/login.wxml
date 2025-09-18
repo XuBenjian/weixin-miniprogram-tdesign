@@ -1,0 +1,58 @@
+<!--pages/login/login.wxml-->
+<view class="login-page">
+  <view class="login-container">
+    <view class="login-header">
+      <t-icon name="shop" size="120rpx" color="#3cc51f" />
+      <text class="app-name">商品展示H5</text>
+      <text class="app-desc">欢迎使用我们的购物平台</text>
+    </view>
+
+    <view class="login-form">
+      <view class="form-item">
+        <t-input 
+          value="{{phone}}" 
+          placeholder="请输入手机号" 
+          type="number"
+          maxlength="11"
+          bind:change="onPhoneChange"
+        />
+      </view>
+      
+      <view class="form-item">
+        <t-input 
+          value="{{code}}" 
+          placeholder="请输入验证码" 
+          type="number"
+          maxlength="6"
+          bind:change="onCodeChange"
+        />
+        <t-button 
+          theme="default" 
+          size="small" 
+          disabled="{{codeDisabled}}"
+          bind:tap="sendCode"
+        >
+          {{codeText}}
+        </t-button>
+      </view>
+
+      <t-button 
+        theme="primary" 
+        size="large" 
+        block
+        loading="{{loginLoading}}"
+        bind:tap="handleLogin"
+      >
+        登录
+      </t-button>
+    </view>
+
+    <view class="login-footer">
+      <text class="agreement">登录即表示同意</text>
+      <text class="link">《用户协议》</text>
+      <text class="agreement">和</text>
+      <text class="link">《隐私政策》</text>
+    </view>
+  </view>
+</view>
+

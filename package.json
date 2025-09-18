@@ -1,0 +1,24 @@
+{
+  "name": "weixin-miniprogram-tdesign",
+  "version": "1.0.0",
+  "description": "基于TDesign的商品展示小程序",
+  "main": "app.js",
+  "scripts": {
+    "build": "npm run build:tdesign",
+    "build:tdesign": "npm run build:tdesign:miniprogram",
+    "build:tdesign:miniprogram": "cd node_modules/tdesign-miniprogram && npm run build"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "^1.4.0"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "miniprogram",
+    "tdesign",
+    "wechat",
+    "ecommerce"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
+

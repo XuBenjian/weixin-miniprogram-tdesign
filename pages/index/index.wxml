@@ -1,0 +1,120 @@
+<!--pages/index/index.wxml-->
+<view class="index-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <t-search 
+      value="{{searchValue}}" 
+      placeholder="搜索商品" 
+      bind:change="onSearchChange"
+      bind:submit="onSearchSubmit"
+      bind:focus="onSearchFocus"
+      shape="round"
+      background="#f5f5f5"
+    />
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section">
+    <swiper 
+      class="banner-swiper"
+      indicator-dots="{{true}}"
+      autoplay="{{true}}"
+      interval="{{3000}}"
+      circular="{{true}}"
+      duration="{{500}}"
+      bind:change="onBannerChange"
+      bind:tap="onBannerTap"
+    >
+      <swiper-item wx:for="{{bannerList}}" wx:key="index">
+        <image 
+          class="banner-image" 
+          src="{{item.image}}" 
+          mode="aspectFill"
+        />
+        <view class="banner-title">{{item.title}}</view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-nav">
+    <view 
+      class="nav-item" 
+      wx:for="{{quickNavList}}" 
+      wx:key="index"
+      bind:tap="onQuickNavTap"
+      data-item="{{item}}"
+    >
+      <t-icon name="{{item.icon}}" size="40rpx" color="{{item.color}}" />
+      <text class="nav-text">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 推荐商品 -->
+  <view class="recommend-section">
+    <view class="section-header">
+      <text class="section-title">推荐商品</text>
+      <text class="more-btn" bind:tap="goToCategory">更多 ></text>
+    </view>
+    <view class="product-grid">
+      <view 
+        class="product-item" 
+        wx:for="{{recommendProducts}}" 
+        wx:key="id"
+        bind:tap="goToProductDetail"
+        data-product="{{item}}"
+      >
+        <view class="product-image">
+          <image 
+            class="product-img" 
+            src="{{item.image}}" 
+            mode="aspectFill"
+          />
+          <view class="product-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        </view>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <view class="product-price">
+            <text class="current-price">¥{{item.price}}</text>
+            <text class="original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+          </view>
+          <view class="product-sales">已售{{item.sales}}件</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门商品 -->
+  <view class="hot-section">
+    <view class="section-header">
+      <text class="section-title">热门商品</text>
+      <text class="more-btn" bind:tap="goToCategory">更多 ></text>
+    </view>
+    <scroll-view scroll-x="{{true}}" class="hot-scroll">
+      <view class="hot-list">
+        <view 
+          class="hot-item" 
+          wx:for="{{hotProducts}}" 
+          wx:key="id"
+          bind:tap="goToProductDetail"
+          data-product="{{item}}"
+        >
+          <view class="hot-image">
+            <image 
+              class="hot-img" 
+              src="{{item.image}}" 
+              mode="aspectFill"
+            />
+            <view class="hot-rank">{{index + 1}}</view>
+          </view>
+          <text class="hot-name">{{item.name}}</text>
+          <text class="hot-price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>
+

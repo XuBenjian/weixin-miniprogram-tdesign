@@ -1,0 +1,48 @@
+<!--pages/settings/settings.wxml-->
+<view class="settings-page">
+  <view class="settings-group">
+    <view class="settings-item" bind:tap="goToProfile">
+      <t-icon name="user" size="32rpx" color="#3cc51f" />
+      <text class="settings-text">个人资料</text>
+      <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+    </view>
+    <view class="settings-item" bind:tap="goToNotification">
+      <t-icon name="notification" size="32rpx" color="#ff6b6b" />
+      <text class="settings-text">消息通知</text>
+      <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+    </view>
+  </view>
+
+  <view class="settings-group">
+    <view class="settings-item" bind:tap="goToPrivacy">
+      <t-icon name="lock-on" size="32rpx" color="#4ecdc4" />
+      <text class="settings-text">隐私设置</text>
+      <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+    </view>
+    <view class="settings-item" bind:tap="goToSecurity">
+      <t-icon name="security" size="32rpx" color="#45b7d1" />
+      <text class="settings-text">账号安全</text>
+      <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+    </view>
+  </view>
+
+  <view class="settings-group">
+    <view class="settings-item" bind:tap="goToAbout">
+      <t-icon name="info-circle" size="32rpx" color="#96ceb4" />
+      <text class="settings-text">关于我们</text>
+      <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+    </view>
+    <view class="settings-item" bind:tap="goToHelp">
+      <t-icon name="help-circle" size="32rpx" color="#feca57" />
+      <text class="settings-text">帮助中心</text>
+      <t-icon name="chevron-right" size="20rpx" color="#ccc" />
+    </view>
+  </view>
+
+  <view class="logout-section">
+    <t-button theme="danger" size="large" block bind:tap="handleLogout">
+      退出登录
+    </t-button>
+  </view>
+</view>
+
